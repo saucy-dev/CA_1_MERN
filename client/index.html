@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <i class="fa-solid fa-graduation-cap header-icon"></i>
+                <h1>Student Hub</h1>
+            </div>
+            <p class="subtitle">Course Registration & Management System</p>
+        </header>
+
+        <main>
+            <!-- Left Side: Form -->
+            <section class="form-section">
+                <div class="card">
+                    <h2 id="formTitle"><i class="fa-solid fa-user-plus"></i> Add New Student</h2>
+                    <form id="studentForm">
+                        <input type="hidden" id="studentId">
+                        
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" placeholder="E.g. Ayush Sharma" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="student@university.edu" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="rollNumber">Roll Number</label>
+                                <input type="text" id="rollNumber" placeholder="CS2024001" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="department">Department</label>
+                                <select id="department" required>
+                                    <option value="" disabled selected>Select Department</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Information Technology">Information Technology</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Mechanical">Mechanical</option>
+                                    <option value="Civil">Civil</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="year">Year of Study</label>
+                                <select id="year" required>
+                                    <option value="" disabled selected>Select Year</option>
+                                    <option value="1">1st Year</option>
+                                    <option value="2">2nd Year</option>
+                                    <option value="3">3rd Year</option>
+                                    <option value="4">4th Year</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="courses">Courses (comma separated)</label>
+                            <input type="text" id="courses" placeholder="Math, Data Structures, DB" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="submitBtn" class="btn btn-primary">
+                                <i class="fa-solid fa-save"></i> Save Student
+                            </button>
+                            <button type="button" id="cancelBtn" class="btn btn-secondary hidden">
+                                <i class="fa-solid fa-times"></i> Cancel Edit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Right Side: Data -->
+            <section class="data-section">
+                <div class="card">
+                    <div class="data-header">
+                        <h2><i class="fa-solid fa-users"></i> Registered Students</h2>
+                        <div class="search-box">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Search by course...">
+                            <button type="button" id="searchBtn" class="btn btn-sm btn-outline">Search</button>
+                            <button type="button" id="clearSearchBtn" class="btn btn-sm btn-text hidden"><i class="fa-solid fa-times"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table id="studentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Roll No.</th>
+                                    <th>Name</th>
+                                    <th>Dept & Year</th>
+                                    <th>Courses</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsBody">
+                                <!-- Data will be populated here -->
+                                <tr>
+                                    <td colspan="5" class="loading-state">
+                                        <div class="spinner"></div>
+                                        <p>Loading students...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <i id="toastIcon" class="fa-solid fa-check-circle"></i>
+            <span id="toastMessage">Success message here</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
